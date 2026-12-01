@@ -1,0 +1,22 @@
+--------------- EIGRP Practical ------------------
+
+en
+config t
+
+int gigabitEthernet 0/0
+	ip address 192.168.1.1 255.255.255.0
+	no shutdown
+exit
+
+int gigabitEthernet 0/1
+	ip address 10.0.0.1 255.255.255.252
+	no shutdown
+exit
+
+router eigrp 100
+	network 192.168.1.0 0.0.0.255 # wild card mask
+	network 10.0.0.0 0.0.0.3
+	no auto-summary
+exit
+
+wr
